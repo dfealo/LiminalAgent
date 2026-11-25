@@ -49,6 +49,8 @@ components:
 
 Liminal is a serious terminal instrument: one active run owns attention, consequential events become durable checkpoints in a chronological trace, and compact rails keep routing and resource state visible without enclosing every event in chrome. Streaming assistant text is the live signal; tools, approvals, routing, verification, and failures are the record.
 
+The desktop surface translates that flight recorder into a calm workspace: saved conversations and project identity sit to the left, the active conversation and composer own the center, and operational activity remains visible on the right or in a compact drawer. It borrows the familiar topology of modern desktop assistants without obscuring Liminal's provider, tool, and permission state.
+
 The surface is terminal-native and code-first. Hierarchy comes from position, stable textual tags, brightness, and semantic ANSI roles rather than panels or decoration. The same state must remain unambiguous when color is disabled or controlled by the user's terminal palette.
 
 **Key Characteristics:**
@@ -81,6 +83,10 @@ The palette uses the terminal's standard ANSI roles, allowing the user's termina
 
 - **Secondary Gray:** recedes telemetry, rules, help, and system guidance without removing their labels.
 - **Active White:** keeps the composer label brighter than surrounding telemetry.
+- **Warm Canvas** (`#f7f6f2`) and **Paper** (`#fffefa`): establish the desktop workspace and active conversation plane.
+- **Warm Sidebar** (`#efeee9`) and **Hairline** (`#dedcd4`): separate navigation and activity without card-heavy chrome.
+- **Instrument Ink** (`#25241f`) and **Secondary Ink** (`#67645d`): carry desktop primary and supporting text at accessible contrast.
+- **Local Teal** (`#286e65`) and **Local Wash** (`#dcebe6`): identify connection, focus, remembered grants, and successful local activity.
 
 ### Named Rules
 
@@ -108,6 +114,8 @@ The palette uses the terminal's standard ANSI roles, allowing the user's termina
 
 **The One Terminal Voice Rule.** Do not simulate display typography with ASCII art, oversized banners, or mixed character sets; the trace earns hierarchy through structure.
 
+On desktop, Aptos or Segoe UI carries controls and conversation text. Georgia is reserved for the empty-state question and the small Liminal mark; it never replaces the product UI voice.
+
 ## Layout
 
 The frame is a vertical instrument stack: header rail, chronological timeline, status rail, composer, then help. At four or more rows the timeline receives every row left after those four rails. At three rows it collapses to header, status, and composer; at two rows to header and composer; at one row to the composer alone.
@@ -117,6 +125,8 @@ Width degrades by dropping whole secondary fields before clipping the active tra
 The newest trace is visible by default. PageUp/PageDown or Ctrl+U/Ctrl+D moves through wrapped timeline lines, while Up/Down navigates composer history. Resize immediately recomputes the bounded frame.
 
 **The Rails Hold Rule.** Preserve the composer and essential state rails before secondary workspace, session, token, or help detail.
+
+Desktop uses a 260px conversation rail, a fluid center with a 760px reading measure, and a 300px activity rail. Below 1080px the activity rail becomes a right-side drawer with explicit open and close controls; below 760px the conversation rail recedes so the composer and active task retain priority.
 
 ## Elevation & Depth
 
@@ -172,6 +182,27 @@ The system is rectilinear and terminal-native. Timeline identity uses square bra
 - **Content:** cancellation, `/help`, scrolling, and history affordances.
 - **Responsive behavior:** retain `^C` and `/help` at the narrowest supported widths, then add detail as space permits.
 
+### Desktop Workspace Shell
+
+Use `liminalsmall.png` for compact product and assistant marks, and reserve `liminallogo.png` for spacious brand moments such as the empty state. Do not substitute the product mark with a text-only “L”.
+
+- **Conversation rail:** product identity, new chat, a Project/Chats scope selector, selected project, saved sessions, and local-provider health. The project control opens with “Open new project…” followed only by previously opened projects containing at least one message. Project scope shows only the active workspace; Chats aggregates known projects and labels every conversation by project.
+- **Conversation plane:** compact title and routing selector, bounded transcript, inline approval alert, and an anchored expanding composer.
+- **Activity rail:** tools, routing, verification, errors, and remembered launch permissions. It becomes a keyboard-operable drawer at compact widths rather than disappearing.
+- **Permission memory:** accepted categories remain visible as “Allowed this launch” and expose a Reset action; approval and activity changes are live-region announcements.
+- **Workspace tools:** Activity, Files, Changes, Usage, and Settings share one right-hand rail instead of opening modal windows. Settings groups local model, routing, permissions, Codex, and context as a continuous scroll.
+- **Reasoning and compaction:** all local reasoning iterations in one run share one closed “Pensó X…” disclosure with a bounded scrollable body, and context compaction appears only when messages were omitted; both expand in place.
+- **Complex-task plan:** before substantive work, complex objectives expose a short phase list with the model actually assigned to each phase. Trivial requests begin immediately.
+- **Hybrid interface design:** in Auto mode, interface work begins with a closed, durable Qwen conceptual brief and then routes implementation and verification to Codex. The visible execution plan labels this Local → Cloud boundary before work starts.
+- **Message control:** persisted user and assistant messages expose a quiet delete action; deleting a summarized message invalidates the summary so stale content cannot leak into later context.
+- **Queued follow-ups:** the composer remains available during a run and accepts at most three persisted follow-ups. Each appears as a removable `En cola` message; a separate stop control cancels the active run without disguising Send as Cancel.
+- **Incremental memory:** completed objectives append a bounded structured record of outcome, provider, tool results, and verification while a recent literal window remains untouched. A persisted “Estado actualizado” disclosure appears closed after each successful task; emergency model-driven compaction remains a separate recovery layer.
+- **Failed runs:** the inline assistant error exposes one compact Retry action that repeats the exact objective and task profile without duplicating the user's message.
+- **Shared context:** full history remains local and auditable; Qwen incrementally compacts older turns into a durable summary. Both providers derive from that summary plus a literal recent window, while Codex receives a smaller redacted projection.
+- **Context sizing:** Settings reports the llama.cpp context detected from `/props` or model metadata. Automatic mode disables the numeric field; disabling it turns the same token field into an explicit override.
+- **Reasoning effort:** a three-stop Low / Balanced / High control changes only Qwen's system-prompt guidance. Its helper copy explicitly states that it never imposes a reasoning-token budget.
+- **Compaction recovery:** failed Qwen compaction never degrades silently. The assistant error offers Retry and Use Codex; cloud recovery follows the normal approval boundary before Codex compacts and resumes the task.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -180,6 +211,7 @@ The system is rectilinear and terminal-native. Timeline identity uses square bra
 - **Do** preserve chronological checkpoints after streaming, routing, approval, verification, or failure.
 - **Do** remove secondary rail fields as complete units before clipping active task content.
 - **Do** keep the readline interface complete as the accessibility and unsupported-terminal fallback.
+- **Do** keep provider, activity, and remembered-permission state inspectable on desktop at every supported width.
 
 ### Don't:
 

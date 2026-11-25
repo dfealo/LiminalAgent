@@ -10,7 +10,7 @@ adaptive
 
 ## Stack
 
-TypeScript on Node.js 22+, with a pnpm monorepo. The primary surface is a portable terminal application on Windows, Linux, and macOS. A future Electron adapter is documented but not implemented.
+TypeScript on Node.js 22+, with a pnpm monorepo. Liminal ships a portable terminal application and an Electron desktop surface on Windows, Linux, and macOS; both consume the same core engine.
 
 ## Users
 
@@ -43,7 +43,7 @@ One agent and one durable conversation use interchangeable local and cloud execu
 - Destructive shell commands are denied; other sensitive actions follow configurable approval policies.
 - Sessions are stored locally in a versioned format.
 - Node 22 and 24 remain supported; OpenTUI 0.9.8 is deferred because it requires Node 26.4 or Bun.
-- Electron is a future phase and must not enter the core or CLI dependency graph.
+- Electron remains isolated in `apps/desktop` and must not enter the core or CLI dependency graph.
 
 ## Brand Commitments
 
