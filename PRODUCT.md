@@ -24,7 +24,7 @@ Success means useful coding work completes locally whenever practical, cloud usa
 
 ## Positioning
 
-One agent and one durable conversation use interchangeable local and cloud execution backends. Routing is explicit and explainable rather than a hidden multi-agent hierarchy or a cloud classifier.
+One agent and one durable conversation use interchangeable local and cloud execution backends. In Auto mode, Qwen proposes an explicit phase plan that the user can edit before execution; Local and Cloud modes remain strict provider overrides.
 
 ## Operating Context
 
