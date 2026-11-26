@@ -24,7 +24,7 @@ Success means useful coding work completes locally whenever practical, cloud usa
 
 ## Positioning
 
-One agent and one durable conversation use interchangeable local and cloud execution backends. In Auto mode, Qwen proposes an explicit phase plan that the user can edit before execution; Local and Cloud modes remain strict provider overrides.
+Simple work uses one agent and one durable conversation with interchangeable local and cloud execution backends. Complex work may use a flat Qwen-orchestrated run with up to two dynamically assigned, isolated workers and a final integration pass. In Auto mode, Qwen proposes an explicit phase plan that the user can edit before execution; Local and Cloud modes remain strict provider overrides.
 
 ## Operating Context
 
