@@ -14,6 +14,7 @@ Simple work remains one agent with one conversation and shared state. Complex wo
 - Structured `question` tool: numbered options plus free text in the terminal, a dialog in the desktop app; dismissing it cancels the question
 - Plugins: custom tools, lifecycle hooks, and per-plugin storage from `.opencode/plugins/` or config entries — OpenCode V2 `Plugin.define` plugins load unmodified, with hot reload (see [`docs/plugins.md`](./docs/plugins.md))
 - Web tools: `webfetch` (always on) and provider-backed `websearch` (DuckDuckGo by default; Brave/Exa with an API key; off by default)
+- MCP servers: namespaced tools, SEP-2640 served skills, resource context readable through `mcp_resource`, and server prompts as generated slash commands
 - Workspace path containment, bounded output, timeouts, cancellation, and approvals
 - Versioned local sessions, resume/list support, and selectable OpenCode-style checkpoint or incremental context management with explicit retry or approved Codex recovery
 - Separate local/cloud request, duration, escalation, and reported-token accounting
