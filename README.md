@@ -238,7 +238,8 @@ Liminal connects to Model Context Protocol servers, compatible with OpenCode's c
 - **Security**: MCP tool arguments are *not* contained to the workspace (they may legitimately reference other domains), so every MCP tool belongs to the new `mcp` permission category (default `ask`, configured via `permissions.mcp`). Approvals follow the existing per-launch semantics. Tool results are scanned for configured secrets (resolved `{env:VAR}` values, header values, and local server env values ≥ 8 characters) and redacted as `[redacted]`. Only connect servers you trust.
 - Status and diagnostics: the `/mcps` CLI command and the Desktop workspace panel's **MCP** tab show each server's state (`connected`, `error`, `awaiting-auth`, `disabled`), server info, exposed tools, errors, and warnings. Servers marked `enabled: false` are never started.
 
-MCP resources and prompts (`resources/list`, `prompts`) are deferred to a later phase.
+- **Resources** (X3.7): servers advertising the `resources` capability have their `resources/list` enumerated at handshake (paginated, failure is a warning) and advertised in the system prompt as additional context. The `mcp_resource` tool (`mcp` permission category) lists every discovered resource or reads one by `uri`; text contents are returned bounded and secret-redacted, binary blobs are noted with their mime type instead of decoded. When several servers serve the same uri, pass the `server` to disambiguate.
+- **Prompts** (X3.7): servers advertising the `prompts` capability have their `prompts/list` enumerated with declared arguments, and each prompt becomes a generated slash command `/server:prompt` in the CLI (also listed by `/help`). Arguments accept `name=value` tokens or, for single-argument prompts, one bare value; `prompts/get` renders the prompt and its messages run as a normal turn. Missing required arguments and unknown keys are reported before rendering.
 
 ## Web tools
 
